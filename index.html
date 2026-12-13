@@ -1,433 +1,581 @@
-<!DOCTYPE html>
-<html lang="en" data-type="service">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="page-type" content="service">
-  <meta name="site-kind" content="other">
-  <title>Abiral Parajuli</title>
-  <meta name="description" content="Abiral Parajuli — AI Trust & Safety and Model Quality Specialist in London. LLM reliability, Root Cause Analysis, adversarial risk mitigation and vendor calibration.">
-  <meta name="theme-color" content="#f6f5f0">
-  <meta property="og:title" content="Abiral Parajuli">
-  <meta property="og:description" content="AI Trust & Safety &amp; Model Quality Specialist — MBA, Meta L4 Authority. London.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://abiralparajuli.com.np/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2317181a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23f6f5f0' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Abiral Parajuli, AI Trust and Safety and Model Quality Specialist in Wembley, London. LLM reliability, root cause analysis, adversarial risk mitigation and vendor calibration." />
+<link rel="icon" href="data:," />
+<title>Abiral Parajuli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f6f4; --card:#fff; --ink:#0e1016; --muted:#60636f; --line:#e4e4e0;
+    --violet:#6d28d9; --violet-deep:#2a0a4a; --violet-soft:#ede9fe;
+    --red:#d32648; --amber:#9a5b00; --green:#14724d;
+    --chip:#f0effc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#08090d; --card:#111319; --ink:#f2f3f7; --muted:#9da1b0; --line:#23262f;
+      --violet:#a78bfa; --violet-soft:#241640; --chip:#1b1e2a;
+      --red:#ff6b81; --amber:#f5b54d; --green:#5cd6a0;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Inter Tight",system-ui,-apple-system,sans-serif;
+    font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit;cursor:pointer;min-height:2.25rem}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-weight:500;letter-spacing:-.04em;line-height:1.02;margin:0}
+  h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+  .mono{font-family:"Geist Mono",ui-monospace,monospace}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; overflow:hidden; color:#fff; text-align:center;
+    background:
+      radial-gradient(720px 420px at 18% -8%, rgba(167,139,250,.55), transparent 62%),
+      radial-gradient(820px 480px at 86% 6%, rgba(221,214,254,.38), transparent 60%),
+      linear-gradient(168deg,#0d0518 0%,#2a0a4a 42%,#5b21b6 78%,#7c3aed 100%);
+    padding:22px 0 0;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0; opacity:.22; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+  .hero::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:110px; pointer-events:none;
+    background:linear-gradient(to bottom, transparent, var(--bg));
+  }
+  .hero .wrap{position:relative; z-index:1}
+  .nav{
+    max-width:760px; margin:0 auto; display:flex; align-items:center; gap:6px;
+    padding:8px 8px 8px 18px; border-radius:999px;
+    border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.06);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  }
+  .nav .brand{font-weight:600; letter-spacing:-.02em; margin-right:auto; white-space:nowrap}
+  .nav a.link{
+    text-decoration:none; color:rgba(255,255,255,.82); font-size:.92rem;
+    padding:8px 12px; border-radius:999px; min-height:36px; display:inline-flex; align-items:center;
+  }
+  .nav a.link:hover{background:rgba(255,255,255,.1); color:#fff}
+  .nav .cta{
+    background:#fff; color:#2a0a4a; font-weight:600; font-size:.92rem; text-decoration:none;
+    padding:9px 18px; border-radius:999px; min-height:38px; display:inline-flex; align-items:center; white-space:nowrap;
+  }
+  @media (max-width:640px){ .nav a.link{display:none} .nav a.link.keep{display:inline-flex} }
+  .badge{
+    display:inline-flex; align-items:center; gap:8px; margin-top:64px;
+    border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:6px 14px;
+    font-size:.85rem; color:rgba(255,255,255,.92); background:rgba(255,255,255,.07);
+  }
+  .badge b{font-weight:600}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:#c4b5fd;box-shadow:0 0 0 4px rgba(196,181,253,.25)}
+  .hero h1{
+    font-size:clamp(3.1rem,9vw,6.6rem); max-width:11ch; margin:26px auto 0;
+  }
+  .hero h1 .faded{color:rgba(221,214,254,.62)}
+  .lead{max-width:50ch; margin:24px auto 0; color:rgba(255,255,255,.82); font-size:1.08rem}
+  .hero-actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:32px}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; border-radius:999px; text-decoration:none;
+    padding:13px 26px; font-weight:600; font-size:.98rem; border:1px solid transparent; min-height:48px;
+  }
+  .btn-white{background:#fff;color:#2a0a4a}
+  .btn-white:hover{background:#ede9fe}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .hero-fine{margin-top:18px; font-size:.85rem; color:rgba(255,255,255,.62)}
+
+  @media (max-width:560px){
+    .badge{margin-top:44px}
+  }
+
+  /* ---------- Sections ---------- */
+  section{padding:88px 0 0}
+  .kicker{
+    font-family:"Geist Mono",ui-monospace,monospace; font-size:.78rem; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--violet); margin:0 0 14px;
+  }
+  .section-lead{color:var(--muted); max-width:58ch; margin:18px 0 0; font-size:1.05rem}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:26px}
+
+  .about-grid{display:grid; grid-template-columns:1.5fr 1fr; gap:18px; margin-top:40px}
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr} }
+  .about-grid p{margin:0; font-size:1.08rem}
+  .facts{display:grid; gap:0}
+  .fact{display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-bottom:1px solid var(--line)}
+  .fact:first-child{padding-top:0}.fact:last-child{border-bottom:0;padding-bottom:0}
+  .fact span:first-child{color:var(--muted); font-size:.92rem}
+  .fact span:last-child{font-weight:600; text-align:right}
+
+  .metrics{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin-top:40px}
+  @media (max-width:900px){ .metrics{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px} }
+  .metric{min-width:0}
+  .metric .num{font-size:2.6rem; font-weight:500; letter-spacing:-.05em; line-height:1.1; overflow-wrap:anywhere}
+  @media (max-width:560px){ .metric{padding:20px} .metric .num{font-size:1.9rem} }
+  .metric .num em{font-style:normal; color:var(--violet)}
+  .metric .what{color:var(--muted); font-size:.92rem; margin-top:6px}
+  .metric .tag{
+    font-family:"Geist Mono",ui-monospace,monospace; font-size:.68rem; letter-spacing:.1em;
+    color:var(--muted); text-transform:uppercase; display:block; margin-bottom:12px;
+  }
+
+  .skills{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:40px}
+  @media (max-width:900px){ .skills{grid-template-columns:1fr} }
+  .skills h3{font-size:1.25rem; margin-bottom:18px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{background:var(--chip); border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:.9rem}
+
+  .jobs{display:grid; gap:18px; margin-top:40px}
+  .job-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 16px}
+  .job-head h3{font-size:1.55rem}
+  .job .when{color:var(--muted); font-size:.92rem}
+  .job .status{
+    margin-left:auto; font-family:"Geist Mono",ui-monospace,monospace; font-size:.7rem;
+    letter-spacing:.1em; padding:5px 11px; border-radius:999px; border:1px solid var(--line); color:var(--muted);
+  }
+  .job ul{margin:18px 0 0; padding:0; list-style:none; display:grid; gap:10px}
+  .job li{padding-left:22px; position:relative; color:var(--muted)}
+  .job li::before{content:""; position:absolute; left:2px; top:.62em; width:7px; height:7px; border-radius:50%; background:var(--violet)}
+  .job li b{color:var(--ink); font-weight:600}
+  .job.hot{
+    background:linear-gradient(150deg,#1d0738 0%,#3b1273 55%,#5b21b6 100%);
+    color:#fff; border-color:transparent;
+  }
+  .job.hot .when{color:rgba(255,255,255,.7)}
+  .job.hot li{color:rgba(255,255,255,.82)}
+  .job.hot li b{color:#fff}
+  .job.hot li::before{background:#c4b5fd}
+  .job.hot .status{border-color:rgba(255,255,255,.35); color:#ddd6fe}
+
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:40px}
+  @media (max-width:760px){ .duo{grid-template-columns:1fr} }
+  .duo h3{font-size:1.25rem; margin-bottom:8px}
+  .line-item{display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--line)}
+  .line-item:last-child{border-bottom:0; padding-bottom:0}
+  .line-item .sub{color:var(--muted); font-size:.9rem}
+  .line-item .yr{color:var(--muted); white-space:nowrap; font-size:.92rem}
+  .lang{display:grid; grid-template-columns:110px 1fr 44px; align-items:center; gap:14px; padding:11px 0; border-bottom:1px solid var(--line)}
+  .lang:last-child{border-bottom:0; padding-bottom:0}
+  .lang .bar{height:6px; border-radius:99px; background:var(--chip); overflow:hidden}
+  .lang .fill{height:100%; border-radius:99px; background:linear-gradient(90deg,#5b21b6,#a78bfa)}
+  .lang .pct{color:var(--muted); font-size:.88rem; text-align:right}
+  .lang small{color:var(--muted); display:block; font-size:.8rem}
+
+  /* Playground */
+  .game-card{margin-top:40px; padding:10px}
+  .game-screen{background:#120726; border-radius:15px; overflow:hidden; color:#fff}
+  .game-bar{display:flex; align-items:center; gap:14px; padding:12px 16px; border-bottom:1px solid rgba(255,255,255,.09); flex-wrap:wrap}
+  .game-bar .label{font-family:"Geist Mono",ui-monospace,monospace; font-size:.78rem; color:rgba(255,255,255,.55); letter-spacing:.04em}
+  .game-bar .score{font-family:"Geist Mono",ui-monospace,monospace; font-size:.85rem; color:#ddd6fe}
+  .game-bar button{
+    margin-left:auto; background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.3);
+    border-radius:999px; padding:8px 18px; font-weight:600; font-size:.88rem;
+  }
+  canvas{display:block; width:100%; height:240px; touch-action:manipulation}
+  .game-foot{display:flex; align-items:center; gap:14px; padding:14px 16px; flex-wrap:wrap}
+  .game-foot p{margin:0; color:rgba(255,255,255,.7); font-size:.9rem; flex:1; min-width:200px}
+  .game-foot .btn{padding:11px 24px; min-height:44px}
+
+  /* Contact */
+  .contact{
+    margin-top:88px; border-radius:28px; text-align:center; color:#fff; padding:72px 24px;
+    background:
+      radial-gradient(560px 300px at 50% -10%, rgba(167,139,250,.5), transparent 65%),
+      linear-gradient(160deg,#160733 0%,#3b1273 60%,#6d28d9 100%);
+  }
+  .contact h2{max-width:16ch; margin:0 auto}
+  .contact p{color:rgba(255,255,255,.8); max-width:46ch; margin:20px auto 0}
+  .contact .hero-actions{margin-top:34px}
+  .contact-links{margin-top:30px; display:flex; gap:10px 26px; justify-content:center; flex-wrap:wrap; font-size:.95rem}
+  .contact-links a{color:#ddd6fe; text-decoration:none; padding:8px 4px; min-height:36px; display:inline-flex; align-items:center}
+  .contact-links a:hover{text-decoration:underline}
+  footer{padding:44px 0 56px; color:var(--muted); font-size:.9rem}
+  footer .wrap{display:flex; gap:8px 24px; flex-wrap:wrap; justify-content:space-between}
+  .toast{
+    position:fixed; left:50%; bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px); background:var(--ink); color:var(--bg);
+    padding:11px 20px; border-radius:999px; font-size:.92rem; font-weight:600;
+    opacity:0; pointer-events:none; transition:.25s ease; z-index:10;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <p class="visually-hidden" role="status" id="copy-status"></p>
 
-  <header class="console-bar" id="site-header">
-    <div class="wrap bar-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <div class="brand-text">
-          <p class="brand-name">Abiral Parajuli</p>
-          <p class="brand-meta">Wembley, London &bull; aviral.prz@gmail.com &bull; +44 7436598814</p>
-        </div>
-      </div>
-      <nav class="bar-nav" aria-label="Sections">
-        <a href="#about" data-spy="about">About</a>
-        <a href="#impact" data-spy="impact">Impact</a>
-        <a href="#skills" data-spy="skills">Skills</a>
-        <a href="#experience" data-spy="experience">Experience</a>
-        <a href="#game" data-spy="game">Playground</a>
-      </nav>
-      <button class="btn btn-dark btn-copy" type="button" data-copy-email>Copy email</button>
-    </div>
-    <nav class="bar-nav-mobile" aria-label="Sections">
-      <a href="#about" data-spy="about">About</a>
-      <a href="#impact" data-spy="impact">Impact</a>
-      <a href="#skills" data-spy="skills">Skills</a>
-      <a href="#experience" data-spy="experience">Experience</a>
-      <a href="#game" data-spy="game">Playground</a>
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <span class="brand">Abiral Parajuli</span>
+      <a class="link" href="#about">About</a>
+      <a class="link" href="#impact">Impact</a>
+      <a class="link keep" href="#experience">Experience</a>
+      <a class="cta" href="#contact">Contact</a>
     </nav>
-  </header>
 
-  <main id="main" tabindex="-1">
-    <!-- Hero -->
-    <section id="about" class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-main" data-enter>
-          <p class="hero-pills">
-            <span class="pill"><span class="dot dot-live" aria-hidden="true"></span>AI Trust &amp; Safety &amp; Model Quality Specialist</span>
-            <span class="pill pill-dark">MBA &bull; Meta L4 Authority</span>
-          </p>
-          <h1 id="hero-title" class="hero-title">Abiral <em>Parajuli</em></h1>
-          <dl class="hero-fields">
-            <div class="field">
-              <dt>Location</dt>
-              <dd>Wembley, London</dd>
-            </div>
-            <div class="field">
-              <dt>Email</dt>
-              <dd>aviral.prz@gmail.com</dd>
-            </div>
-            <div class="field">
-              <dt>Phone</dt>
-              <dd>+44 7436598814</dd>
-            </div>
-          </dl>
-          <p class="hero-bio">Results-driven AI Trust &amp; Safety and Quality Specialist with an MBA and extensive experience at Meta and enterprise AI pipelines. Proven track record in LLM reliability enhancement, Root Cause Analysis (RCA), adversarial risk mitigation, and vendor calibration across high-stakes policy domains. Adept at bridging technical AI development with operational risk execution, designing scalable evaluation frameworks, and closing model reasoning gaps.</p>
-          <p class="hero-actions">
-            <a class="btn btn-dark" href="#experience">View experience &rarr;</a>
-            <a class="btn btn-outline" href="#impact">Impact at a glance</a>
-          </p>
-        </div>
-        <aside class="verdict" aria-label="Benchmark verdict" data-enter>
-          <p class="verdict-label">Verdict &mdash; Benchmark</p>
-          <p class="verdict-figure">95&ndash;97%</p>
-          <p class="verdict-note">STRICT MAG7 client</p>
-          <p class="verdict-foot">Verified incident logs &bull; RCA closure</p>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Impact -->
-    <section id="impact" class="section" aria-labelledby="impact-title">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-index">01</p>
-          <h2 id="impact-title" class="section-title">Impact at Scale</h2>
-          <p class="section-note">Verified incident logs &bull; RCA closure</p>
-        </div>
-        <div class="readouts" role="list">
-          <div class="readout" role="listitem">
-            <p class="readout-label" translate="no">WEIGHTED_RECALL</p>
-            <p class="readout-value">11.1pp</p>
-            <p class="readout-delta">+11.1 increase</p>
-          </div>
-          <div class="readout" role="listitem">
-            <p class="readout-label" translate="no">UNWEIGHTED_RECALL</p>
-            <p class="readout-value">5.4pp</p>
-            <p class="readout-delta">+5.4 increase</p>
-          </div>
-          <div class="readout" role="listitem">
-            <p class="readout-label" translate="no">TIME_SAVED</p>
-            <p class="readout-value">10h/week</p>
-            <p class="readout-delta">AUTO tally fix</p>
-          </div>
-          <div class="readout" role="listitem">
-            <p class="readout-label" translate="no">ESCALATED_REVIEWS</p>
-            <p class="readout-value">200+</p>
-            <p class="readout-delta">HIGH-STAKES Gambling &amp; Games</p>
-          </div>
-          <div class="readout" role="listitem">
-            <p class="readout-label" translate="no">CALIBRATION_SESSIONS</p>
-            <p class="readout-value">30+</p>
-            <p class="readout-delta">QUARTERLY vendor ops</p>
-          </div>
-          <div class="readout" role="listitem">
-            <p class="readout-label" translate="no">ACCURACY_BOOST</p>
-            <p class="readout-value">8%</p>
-            <p class="readout-delta">+8% classification</p>
-          </div>
-        </div>
-        <div class="readouts readouts-wide" role="list">
-          <div class="readout" role="listitem">
-            <p class="readout-label" translate="no">CERT_RATE_LIFT</p>
-            <p class="readout-value">12%</p>
-            <p class="readout-delta">+12% first-pass</p>
-          </div>
-          <div class="readout" role="listitem">
-            <p class="readout-label" translate="no">DATA_THROUGHPUT</p>
-            <p class="readout-value">22K/week</p>
-            <p class="readout-delta">MULTIMODAL QA volume</p>
-          </div>
-          <div class="readout" role="listitem">
-            <p class="readout-label" translate="no">BENCHMARK_ACC</p>
-            <p class="readout-value">95-97%</p>
-            <p class="readout-delta">STRICT MAG7 client</p>
-          </div>
-          <div class="readout" role="listitem">
-            <p class="readout-label" translate="no">DEFECTS_RESOLVED</p>
-            <p class="readout-value">25</p>
-            <p class="readout-delta">+20% eff tooling</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills" class="section" aria-labelledby="skills-title">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-index">02</p>
-          <h2 id="skills-title" class="section-title">Skills &amp; Expertise</h2>
-        </div>
-        <div class="skill-groups">
-          <div class="skill-group">
-            <h3>AI Safety &amp; Trust &amp; Safety</h3>
-            <ul class="tags">
-              <li>Frontier Risk Mitigation</li>
-              <li>Trust &amp; Safety</li>
-              <li>LLM Quality Assurance</li>
-              <li>Root Cause Analysis (RCA)</li>
-              <li>Adversarial Risk Mitigation</li>
-              <li>Edge Case Resolution</li>
-              <li>Policy Evaluation</li>
-              <li>Vendor Calibration</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3>Data &amp; Analytics</h3>
-            <ul class="tags">
-              <li>SQL</li>
-              <li>Python</li>
-              <li>Pandas</li>
-              <li>Tableau</li>
-              <li>A/B Testing</li>
-              <li>Statistical Data Analysis</li>
-              <li>Data Visualisation</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h3>Tools &amp; Formats</h3>
-            <ul class="tags">
-              <li>JSON</li>
-              <li>Label Studio</li>
-              <li>Google Sheets</li>
-              <li>Meta L4 Authority Tools</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience" class="section" aria-labelledby="experience-title">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-index">03</p>
-          <h2 id="experience-title" class="section-title">Experience</h2>
-        </div>
-        <div class="dossiers">
-          <article class="dossier">
-            <h3 class="dossier-head">
-              <button type="button" class="dossier-toggle" aria-expanded="true" aria-controls="exp-001-panel" id="exp-001-btn">
-                <span class="dossier-id" translate="no"><span class="swatch" style="--swatch:#e8ff59" aria-hidden="true"></span>EXP_001</span>
-                <span class="dossier-status status-active" translate="no">ACTIVE_DEPLOYMENT</span>
-                <span class="dossier-role">Meta &mdash; Data Labelling Analyst II (Contract)</span>
-                <span class="dossier-meta">Brock Street, London &bull; Apr 2026 - Present</span>
-                <span class="dossier-sign" aria-hidden="true">&minus;</span>
-              </button>
-            </h3>
-            <p class="dossier-preview" hidden>Led RCAs closing policy bypass vectors 11.1pp weighted recall and 5.4pp unweighted</p>
-            <div class="dossier-panel" id="exp-001-panel" role="region" aria-labelledby="exp-001-btn">
-              <ul class="findings">
-                <li>Led RCAs closing policy bypass vectors 11.1pp weighted recall and 5.4pp unweighted</li>
-                <li>Spearheaded cross-functional workflow resolving critical platform tally counter defect saving 10h weekly</li>
-                <li>Partnered with legal and project manager to support development of Meta's new Gambling Scams policy for LLM training</li>
-                <li>Served as cross-functional SME and POC for high-stakes Gambling &amp; Games policies aligning 200+ escalated reviews</li>
-                <li>Directed vendor quality operations through 30+ quarterly calibration sessions hitting certification in 4 days boosting accuracy 8%</li>
-                <li>Designed and launched gamified onboarding framework increasing first-pass certification 12%</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="dossier">
-            <h3 class="dossier-head">
-              <button type="button" class="dossier-toggle" aria-expanded="false" aria-controls="exp-002-panel" id="exp-002-btn">
-                <span class="dossier-id" translate="no"><span class="swatch" style="--swatch:#5ef0ff" aria-hidden="true"></span>EXP_002</span>
-                <span class="dossier-status status-archived" translate="no">ARCHIVED</span>
-                <span class="dossier-role">Sigma AI &mdash; Data Annotator Full-Time</span>
-                <span class="dossier-meta">Hammersmith, London &bull; Apr 2024 - Mar 2026</span>
-                <span class="dossier-sign" aria-hidden="true">+</span>
-              </button>
-            </h3>
-            <p class="dossier-preview">Executed QA on up to 22,000 multimodal data points weekly for MAG7 client maintaining 95-97% benchmark</p>
-            <div class="dossier-panel" id="exp-002-panel" role="region" aria-labelledby="exp-002-btn" hidden>
-              <ul class="findings">
-                <li>Executed QA on up to 22,000 multimodal data points weekly for MAG7 client maintaining 95-97% benchmark</li>
-                <li>Resolved 20+ daily complex edge-case escalations standardising guidelines reducing inconsistencies 15%</li>
-                <li>Delivered advanced audio annotation on 10+ hours long-form audio weekly</li>
-                <li>Identified and resolved 25 system and tooling defects driving 20% increase in efficiency and 12% reduction turnaround</li>
-                <li>Structured 100% pipeline outputs into JSON</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="dossier">
-            <h3 class="dossier-head">
-              <button type="button" class="dossier-toggle" aria-expanded="false" aria-controls="exp-003-panel" id="exp-003-btn">
-                <span class="dossier-id" translate="no"><span class="swatch" style="--swatch:#ffffff" aria-hidden="true"></span>EXP_003</span>
-                <span class="dossier-status status-archived" translate="no">ARCHIVED</span>
-                <span class="dossier-role">Zara &mdash; Head Cashier / Operations Lead</span>
-                <span class="dossier-meta">Marble Arch, London &bull; Jun 2022 - Apr 2024</span>
-                <span class="dossier-sign" aria-hidden="true">+</span>
-              </button>
-            </h3>
-            <p class="dossier-preview">Managed high-volume daily cash desk operations overseeing &pound;50,000+ daily transactions 99.8%+ accuracy</p>
-            <div class="dossier-panel" id="exp-003-panel" role="region" aria-labelledby="exp-003-btn" hidden>
-              <ul class="findings">
-                <li>Managed high-volume daily cash desk operations overseeing &pound;50,000+ daily transactions 99.8%+ accuracy</li>
-                <li>Supervised cashier functions processing 500+ transactions per shift meeting speed targets under 2 min</li>
-                <li>Onboarded and trained 35 new staff cutting onboarding 14% via standardisation</li>
-                <li>Implemented solutions cutting discrepancies and errors 2%</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Record: education, languages, contact -->
-    <section class="section record" aria-label="Education, languages and contact">
-      <div class="wrap record-grid">
-        <div class="record-panel">
-          <h2 class="record-title">Education &amp; Certifications</h2>
-          <div class="record-rows">
-            <div class="record-row">
-              <div>
-                <p class="record-name">University of Westminster</p>
-                <p class="record-sub">2021-2022 &bull; MBA with Merit</p>
-              </div>
-              <p class="record-code">UK</p>
-            </div>
-            <div class="record-row">
-              <div>
-                <p class="record-name">Sichuan University</p>
-                <p class="record-sub">2017-2021 &bull; Bachelor's Civil Engineering</p>
-              </div>
-              <p class="record-code">CN</p>
-            </div>
-          </div>
-          <h3 class="record-subhead">Certifications</h3>
-          <ul class="certs">
-            <li>L4 Authority Competency Calibration (Meta, 2026)</li>
-            <li>Data Analyst Professional Certificate (Meta, 2026)</li>
-          </ul>
-        </div>
-
-        <div class="record-panel">
-          <h2 class="record-title">Languages</h2>
-          <ul class="languages">
-            <li>
-              <p class="lang-line"><span class="lang-name">Nepali</span> <span class="lang-level">&bull; Native</span><span class="lang-pct">100%</span></p>
-              <p class="lang-bar"><span style="width:100%"></span></p>
-            </li>
-            <li>
-              <p class="lang-line"><span class="lang-name">English</span> <span class="lang-level">&bull; Bilingual</span><span class="lang-pct">100%</span></p>
-              <p class="lang-bar"><span style="width:100%"></span></p>
-            </li>
-            <li>
-              <p class="lang-line"><span class="lang-name">Hindi</span> <span class="lang-level">&bull; Bilingual</span><span class="lang-pct">100%</span></p>
-              <p class="lang-bar"><span style="width:100%"></span></p>
-            </li>
-            <li>
-              <p class="lang-line"><span class="lang-name">Chinese</span> <span class="lang-level">&bull; Limited</span><span class="lang-pct">45%</span></p>
-              <p class="lang-bar"><span style="width:45%"></span></p>
-            </li>
-          </ul>
-        </div>
-
-        <div class="record-panel record-dark" id="contact">
-          <h2 class="record-kicker">Contact</h2>
-          <p class="record-invite">Let's build safer AI systems together.</p>
-          <ul class="record-details">
-            <li>Wembley, London</li>
-            <li>aviral.prz@gmail.com</li>
-            <li>+44 7436598814</li>
-            <li><a href="https://www.linkedin.com/in/abiral-parajuli-1a991a181">linkedin.com/in/abiral-parajuli-1a991a181</a></li>
-          </ul>
-          <p class="record-eligibility">Eligible to work in the UK &mdash; Partner Visa</p>
-          <button class="btn btn-light btn-copy" type="button" data-copy-email>Copy email</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Playground -->
-    <section id="game" class="section" aria-labelledby="game-title">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="section-index">04</p>
-          <h2 id="game-title" class="section-title">Playground &mdash; Policy Patrol</h2>
-          <p class="section-note">TRUST &amp; SAFETY SIM</p>
-        </div>
-        <p class="game-intro">Gamified onboarding prototype from Meta vendor training &mdash; jump over risky gambling vectors. Built to teach policy reasoning under speed pressure.</p>
-
-        <div class="game-shell">
-          <div class="game-statusbar">
-            <span class="status-light" aria-hidden="true"></span>
-            <span class="status-text">Training simulator &mdash; Policy Patrol</span>
-            <span class="status-state" id="game-state-label">Ready</span>
-          </div>
-          <div class="game-topbar">
-            <button class="btn btn-outline btn-small" type="button" id="game-toggle" aria-label="Pause game" hidden><span aria-hidden="true">&#9208;&#65039;</span> Pause</button>
-            <span class="game-state-chip" translate="no" id="game-state-chip"><span class="dot" aria-hidden="true"></span><span id="game-state-chip-text">READY</span></span>
-            <p class="game-hint">P / Esc to pause &bull; Space to jump</p>
-            <p class="game-score">Vectors Cleared: <span id="game-score">0</span><span class="score-sep" aria-hidden="true">&bull;</span>Best: <span id="game-best">0</span></p>
-          </div>
-          <div class="game-stage" id="game-stage">
-            <canvas id="game-canvas" class="game-canvas" tabindex="0" aria-label="Policy Patrol game canvas"></canvas>
-
-            <div class="game-overlay overlay-ready" id="overlay-ready">
-              <div class="overlay-card">
-                <p class="overlay-eyebrow">POLICY PATROL &bull; GAMBLING &amp; GAMES</p>
-                <p class="overlay-title">Ready to patrol?</p>
-                <p class="overlay-copy">The shield is your trust &amp; safety defender. Obstacles are risky gambling products: slot machines, playing cards, dice, roulette chips, and SCAM tokens. Jump to keep the platform safe.</p>
-                <p class="overlay-legend">
-                  <span class="legend-chip">&#127920; slot</span>
-                  <span class="legend-chip">&#127183; card</span>
-                  <span class="legend-chip">&#127922; dice</span>
-                  <span class="legend-chip">&#11093; chip</span>
-                  <span class="legend-chip">&#128683; SCAM</span>
-                </p>
-                <button class="btn btn-dark" type="button" id="btn-start">Start patrol &mdash; Space to jump</button>
-                <p class="overlay-hint">Press Space, Up arrow, or Tap / Click to jump over risky gambling products</p>
-              </div>
-            </div>
-
-            <div class="game-overlay overlay-paused" id="overlay-paused" hidden>
-              <div class="overlay-card">
-                <p class="overlay-glyph" aria-hidden="true">&#9208;&#65039;</p>
-                <p class="overlay-title">Paused</p>
-                <p class="overlay-copy">Press Esc / P / Space or tap Resume to continue</p>
-                <button class="btn btn-dark" type="button" id="btn-resume">&#9654;&#65039; Resume</button>
-                <p class="overlay-hint">Esc / P also resumes now</p>
-              </div>
-            </div>
-
-            <div class="game-overlay overlay-over" id="overlay-over" hidden>
-              <div class="overlay-card">
-                <p class="overlay-glyph glyph-warn" aria-hidden="true">&#9888;&#65039;</p>
-                <p class="overlay-eyebrow eyebrow-breach">POLICY BREACH &bull; RUN ENDED</p>
-                <p class="overlay-title"><span id="final-score">0</span> Policy Vectors Cleared</p>
-                <p class="overlay-copy">Weighted Recall Protected: <span id="final-recall">88.9</span>% &bull; A collision with a risky gambling product triggered an RCA. In production this would be escalated for Gambling Scams review.</p>
-                <p class="overlay-stats">High score: <span id="final-best">0</span> vectors &bull; Speed peaked at <span id="final-speed">4.50</span> x &bull; Press Space to restart</p>
-                <p class="overlay-actions">
-                  <button class="btn btn-dark" type="button" id="btn-restart">Restart patrol</button>
-                  <button class="btn btn-outline" type="button" id="btn-again">Play Again</button>
-                </p>
-                <button class="overlay-link" type="button" id="btn-lobby">Back to start screen</button>
-              </div>
-            </div>
-          </div>
-          <p class="game-mobile-hint">P / Esc to pause &bull; Space to jump &bull; Space to restart</p>
-        </div>
-
-        <p class="game-foot">Space / &uarr; to jump &bull; Tap canvas to jump &bull; Space restarts after game over</p>
-        <p class="game-foot-mobile">Tap to jump &bull; Use top bar to pause/resume &bull; Tap to restart</p>
-        <div class="controls-card">
-          <p class="controls-label">Controls</p>
-          <p class="controls-text">Space / ArrowUp / Tap jump &middot; P / Esc pause &middot; no double jump &middot; Space restarts</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap">
-      <p>Built in Wembley, London &bull; Eligible to work in the UK (Partner Visa - No Visa Sponsorship Required) &bull; aviral.prz@gmail.com</p>
+    <p class="badge"><span class="dot"></span><b>AI Trust and Safety</b><span>Wembley, London</span></p>
+    <h1>Safer models. <span class="faded">Sharper calls.</span></h1>
+    <p class="lead">Abiral Parajuli, model quality specialist. I close the gaps between policy and model behaviour, so risky content gets caught before it reaches people.</p>
+    <div class="hero-actions">
+      <a class="btn btn-white" href="#experience">View experience</a>
+      <button class="btn btn-ghost" type="button" data-copy-email>Copy email</button>
     </div>
-  </footer>
+    <p class="hero-fine">MBA with Merit · Meta L4 Authority · Eligible to work in the UK, no sponsorship required</p>
 
-  <script src="site.js" defer></script>
-  <script src="game.js" defer></script>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <p class="kicker">01 · About</p>
+      <h2>The review layer, made visible.</h2>
+      <div class="about-grid">
+        <div class="card">
+          <p>Results-driven AI Trust and Safety and Quality Specialist with an MBA and extensive experience at Meta and in enterprise AI pipelines. Proven track record in LLM reliability enhancement, Root Cause Analysis (RCA), adversarial risk mitigation, and vendor calibration across high-stakes policy domains. Adept at bridging technical AI development with operational risk execution, designing scalable evaluation frameworks, and closing model reasoning gaps.</p>
+        </div>
+        <div class="card facts">
+          <div class="fact"><span>Location</span><span>Wembley, London</span></div>
+          <div class="fact"><span>Current role</span><span>Data Labelling Analyst II, Meta</span></div>
+          <div class="fact"><span>Focus</span><span>Gambling and Games policy</span></div>
+          <div class="fact"><span>Education</span><span>MBA with Merit, Westminster</span></div>
+          <div class="fact"><span>Work status</span><span>UK eligible, no sponsorship</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="impact">
+    <div class="wrap">
+      <p class="kicker">02 · Impact</p>
+      <h2>Numbers from the queue.</h2>
+      <p class="section-lead">Verified incident logs and RCA closure, from production policy work and vendor quality operations.</p>
+      <div class="metrics">
+        <div class="card metric"><span class="tag">Weighted recall</span><div class="num">+11.1<em>pp</em></div><div class="what">Policy bypass vectors closed through RCA</div></div>
+        <div class="card metric"><span class="tag">Unweighted recall</span><div class="num">+5.4<em>pp</em></div><div class="what">Same RCA programme, unweighted view</div></div>
+        <div class="card metric"><span class="tag">Benchmark accuracy</span><div class="num">95&ndash;97<em>%</em></div><div class="what">Held on strict MAG7 client QA</div></div>
+        <div class="card metric"><span class="tag">Escalated reviews</span><div class="num">200<em>+</em></div><div class="what">High-stakes Gambling and Games cases aligned</div></div>
+        <div class="card metric"><span class="tag">Time saved</span><div class="num">10<em>h/wk</em></div><div class="what">Platform tally counter defect resolved</div></div>
+        <div class="card metric"><span class="tag">Calibration</span><div class="num">30<em>+</em></div><div class="what">Quarterly vendor sessions directed</div></div>
+        <div class="card metric"><span class="tag">Accuracy boost</span><div class="num">+8<em>%</em></div><div class="what">Classification accuracy after calibration</div></div>
+        <div class="card metric"><span class="tag">Certification lift</span><div class="num">+12<em>%</em></div><div class="what">First-pass rate from gamified onboarding</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <p class="kicker">03 · Skills</p>
+      <h2>What I bring to the table.</h2>
+      <div class="skills">
+        <div class="card">
+          <h3>AI Safety and Trust</h3>
+          <div class="chips">
+            <span class="chip">Frontier Risk Mitigation</span><span class="chip">Trust and Safety</span>
+            <span class="chip">LLM Quality Assurance</span><span class="chip">Root Cause Analysis</span>
+            <span class="chip">Adversarial Risk Mitigation</span><span class="chip">Edge Case Resolution</span>
+            <span class="chip">Policy Evaluation</span><span class="chip">Vendor Calibration</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Data and Analytics</h3>
+          <div class="chips">
+            <span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Pandas</span>
+            <span class="chip">Tableau</span><span class="chip">A/B Testing</span>
+            <span class="chip">Statistical Data Analysis</span><span class="chip">Data Visualisation</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Tools and Formats</h3>
+          <div class="chips">
+            <span class="chip">JSON</span><span class="chip">Label Studio</span>
+            <span class="chip">Google Sheets</span><span class="chip">Meta L4 Authority Tools</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <p class="kicker">04 · Experience</p>
+      <h2>Where the work happened.</h2>
+      <div class="jobs">
+        <article class="card job hot">
+          <div class="job-head">
+            <h3>Meta, Data Labelling Analyst II (Contract)</h3>
+            <span class="status">ACTIVE</span>
+          </div>
+          <p class="when">Brock Street, London · Apr 2026 to Present</p>
+          <ul>
+            <li>Led RCAs closing policy bypass vectors, <b>+11.1pp weighted recall</b> and <b>+5.4pp unweighted</b></li>
+            <li>Spearheaded a cross-functional fix for a critical platform tally counter defect, saving <b>10 hours weekly</b></li>
+            <li>Partnered with legal and product to support Meta&rsquo;s new <b>Gambling Scams policy</b> for LLM training</li>
+            <li>Cross-functional SME and point of contact for high-stakes Gambling and Games policies, aligning <b>200+ escalated reviews</b></li>
+            <li>Directed vendor quality operations through <b>30+ quarterly calibration sessions</b>, certification in 4 days, accuracy up 8%</li>
+            <li>Designed and launched a gamified onboarding framework, first-pass certification up <b>12%</b></li>
+          </ul>
+        </article>
+
+        <article class="card job">
+          <div class="job-head">
+            <h3>Sigma AI, Data Annotator</h3>
+            <span class="status">2024 TO 2026</span>
+          </div>
+          <p class="when">Hammersmith, London · Apr 2024 to Mar 2026</p>
+          <ul>
+            <li>QA on up to <b>22,000 multimodal data points weekly</b> for a MAG7 client, holding a 95 to 97% benchmark</li>
+            <li>Resolved 20+ complex edge-case escalations daily, standardising guidelines and cutting inconsistencies 15%</li>
+            <li>Advanced audio annotation on 10+ hours of long-form audio weekly</li>
+            <li>Identified and resolved <b>25 system and tooling defects</b>, efficiency up 20%, turnaround down 12%</li>
+            <li>Structured 100% of pipeline outputs into JSON</li>
+          </ul>
+        </article>
+
+        <article class="card job">
+          <div class="job-head">
+            <h3>Zara, Head Cashier and Operations Lead</h3>
+            <span class="status">2022 TO 2024</span>
+          </div>
+          <p class="when">Marble Arch, London · Jun 2022 to Apr 2024</p>
+          <ul>
+            <li>Ran high-volume cash desk operations, <b>&pound;50,000+ daily transactions</b> at 99.8%+ accuracy</li>
+            <li>Supervised cashier functions processing 500+ transactions per shift, speed targets under 2 minutes</li>
+            <li>Onboarded and trained 35 new staff, onboarding time cut 14% through standardisation</li>
+            <li>Implemented solutions cutting discrepancies and errors by 2%</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="duo">
+        <div class="card">
+          <h3>Education and certifications</h3>
+          <div class="line-item"><div>University of Westminster<div class="sub">MBA with Merit</div></div><span class="yr">2021 to 2022</span></div>
+          <div class="line-item"><div>Sichuan University<div class="sub">Bachelor&rsquo;s, Civil Engineering</div></div><span class="yr">2017 to 2021</span></div>
+          <div class="line-item"><div>L4 Authority Competency Calibration<div class="sub">Meta</div></div><span class="yr">2026</span></div>
+          <div class="line-item"><div>Data Analyst Professional Certificate<div class="sub">Meta</div></div><span class="yr">2026</span></div>
+        </div>
+        <div class="card">
+          <h3>Languages</h3>
+          <div class="lang"><div>Nepali<small>Native</small></div><div class="bar"><div class="fill" style="width:100%"></div></div><span class="pct">100%</span></div>
+          <div class="lang"><div>English<small>Bilingual</small></div><div class="bar"><div class="fill" style="width:100%"></div></div><span class="pct">100%</span></div>
+          <div class="lang"><div>Hindi<small>Bilingual</small></div><div class="bar"><div class="fill" style="width:100%"></div></div><span class="pct">100%</span></div>
+          <div class="lang"><div>Chinese<small>Limited</small></div><div class="bar"><div class="fill" style="width:45%"></div></div><span class="pct">45%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="playground">
+    <div class="wrap">
+      <p class="kicker">05 · Playground</p>
+      <h2>Policy Patrol.</h2>
+      <p class="section-lead">A gamified onboarding prototype from Meta vendor training. Jump the risky gambling vectors, keep the platform safe, and learn policy reasoning under speed pressure.</p>
+      <div class="card game-card">
+        <div class="game-screen">
+          <div class="game-bar">
+            <span class="label">policy-patrol · training simulator</span>
+            <span class="score" id="score">Vectors cleared: 0 · Best: 0</span>
+            <button type="button" id="pauseBtn">Pause</button>
+          </div>
+          <canvas id="game" width="960" height="240" aria-label="Policy Patrol game. Press space or tap to jump over risky gambling vectors."></canvas>
+          <div class="game-foot">
+            <p id="gameMsg">Ready to patrol? Space, up arrow, or tap to jump. P or Esc pauses.</p>
+            <button class="btn btn-white" type="button" id="startBtn">Start patrol</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" id="contact">
+    <div class="contact">
+      <h2>Let&rsquo;s build safer AI systems together.</h2>
+      <p>Open to Trust and Safety, model quality and data roles in London. Eligible to work in the UK, no sponsorship required.</p>
+      <div class="hero-actions">
+        <a class="btn btn-white" href="mailto:aviral.prz@gmail.com">Email me</a>
+        <button class="btn btn-ghost" type="button" data-copy-email>Copy email</button>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:aviral.prz@gmail.com">aviral.prz@gmail.com</a>
+        <a href="tel:+447436598814">+44 7436 598814</a>
+        <a href="https://www.linkedin.com/in/abiral-parajuli-1a991a181" target="_blank" rel="noopener">LinkedIn</a>
+        <span style="display:inline-flex;align-items:center;min-height:36px;color:rgba(255,255,255,.75)">Wembley, London</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Abiral Parajuli · Built in Wembley, London</span>
+    <span>AI Trust and Safety · Model Quality · Vendor Calibration</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Email copied</div>
+
+<script>
+(function(){
+  var EMAIL = "aviral.prz@gmail.com";
+  var toast = document.getElementById("toast"), toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+  }
+  document.querySelectorAll("[data-copy-email]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      function done(){ showToast("Email copied: " + EMAIL); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(EMAIL).then(done, function(){ showToast(EMAIL); });
+      } else { showToast(EMAIL); }
+    });
+  });
+
+  /* Policy Patrol, compact runner */
+  var canvas = document.getElementById("game"), ctx = canvas.getContext("2d");
+  var scoreEl = document.getElementById("score"), msgEl = document.getElementById("gameMsg");
+  var startBtn = document.getElementById("startBtn"), pauseBtn = document.getElementById("pauseBtn");
+  var W = canvas.width, H = canvas.height, ground = H - 42;
+  var state = "ready", score = 0, best = 0, frame = 0, speed = 5;
+  var player = { x: 90, y: ground - 46, w: 40, h: 46, vy: 0, grounded: true };
+  function fit(){
+    var w = Math.max(300, canvas.clientWidth || 960);
+    canvas.width = w; canvas.height = 240;
+    W = w; H = 240; ground = H - 42;
+    player.x = Math.max(44, Math.round(W * 0.12));
+    if (player.grounded) player.y = ground - player.h;
+  }
+  window.addEventListener("resize", fit);
+  var obstacles = [], spawnIn = 70;
+  var kinds = ["SLOT", "CARD", "CHIP", "SCAM", "DICE"];
+
+  function reset(){
+    score = 0; frame = 0; speed = W < 600 ? 3.4 : 5; obstacles = []; spawnIn = 70;
+    player.y = ground - player.h; player.vy = 0; player.grounded = true;
+    updateScore();
+  }
+  function updateScore(){ scoreEl.textContent = "Vectors cleared: " + score + " · Best: " + best; }
+  function start(){
+    reset(); state = "running";
+    startBtn.textContent = "Restart patrol";
+    msgEl.textContent = "Patrolling. Jump the risky vectors, one clean call at a time.";
+  }
+  function jump(){
+    if (state === "ready" || state === "over") { start(); return; }
+    if (state === "paused") { togglePause(); return; }
+    if (player.grounded) { player.vy = -13.5; player.grounded = false; }
+  }
+  function togglePause(){
+    if (state === "running") { state = "paused"; pauseBtn.textContent = "Resume"; msgEl.textContent = "Paused. Press P, Esc, or Resume to continue."; }
+    else if (state === "paused") { state = "running"; pauseBtn.textContent = "Pause"; msgEl.textContent = "Patrolling. Jump the risky vectors, one clean call at a time."; }
+  }
+  function gameOver(){
+    state = "over";
+    if (score > best) best = score;
+    updateScore();
+    startBtn.textContent = "Play again";
+    msgEl.textContent = "Policy breach, run ended. " + score + " vectors cleared. In production this escalates for Gambling Scams review.";
+  }
+  function step(){
+    if (state !== "running") return;
+    frame++;
+    speed = (W < 600 ? 3.4 : 5) + Math.min(4.5, frame / 900);
+    player.vy += 0.65; player.y += player.vy;
+    if (player.y >= ground - player.h) { player.y = ground - player.h; player.vy = 0; player.grounded = true; }
+    if (--spawnIn <= 0) {
+      var h = 34 + Math.random() * 26;
+      obstacles.push({ x: W + 30, w: 46, h: h, label: kinds[Math.floor(Math.random() * kinds.length)], counted: false });
+      spawnIn = 78 + Math.random() * 55;
+    }
+    obstacles.forEach(function(o){ o.x -= speed; });
+    obstacles = obstacles.filter(function(o){ return o.x > -70; });
+    for (var i = 0; i < obstacles.length; i++) {
+      var o = obstacles[i], oy = ground - o.h;
+      if (!o.counted && o.x + o.w < player.x) { o.counted = true; score++; updateScore(); }
+      if (player.x + player.w - 6 > o.x && player.x + 6 < o.x + o.w && player.y + player.h - 4 > oy) { gameOver(); break; }
+    }
+  }
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#1d0738"); g.addColorStop(1, "#120726");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(196,181,253,.16)";
+    for (var i = 0; i < 26; i++) {
+      var sx = (i * 173 + 40) % W, sy = (i * 61 + 18) % (ground - 70);
+      ctx.fillRect(sx, sy, 2, 2);
+    }
+    ctx.strokeStyle = "rgba(221,214,254,.45)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, ground); ctx.lineTo(W, ground); ctx.stroke();
+    ctx.strokeStyle = "rgba(221,214,254,.14)"; ctx.lineWidth = 1;
+    var off = state === "running" ? (frame * speed) % 64 : 0;
+    for (var x = -off; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x, ground + 12); ctx.lineTo(x + 34, ground + 12); ctx.stroke(); }
+    /* shield defender */
+    ctx.save();
+    ctx.translate(player.x + player.w / 2, player.y + player.h / 2);
+    ctx.fillStyle = "#fff";
+    ctx.beginPath();
+    ctx.moveTo(0, -20); ctx.lineTo(16, -13); ctx.lineTo(16, 4);
+    ctx.quadraticCurveTo(16, 16, 0, 21); ctx.quadraticCurveTo(-16, 16, -16, 4);
+    ctx.lineTo(-16, -13); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#6d28d9"; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(-7, 0); ctx.lineTo(-2, 6); ctx.lineTo(8, -7); ctx.stroke();
+    ctx.restore();
+    /* obstacles */
+    obstacles.forEach(function(o){
+      var oy = ground - o.h;
+      ctx.fillStyle = o.label === "SCAM" ? "#d32648" : "#3b1273";
+      ctx.strokeStyle = o.label === "SCAM" ? "#ff8fa3" : "#a78bfa"; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(o.x, oy, o.w, o.h, 8); else ctx.rect(o.x, oy, o.w, o.h);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#fff"; ctx.font = "600 11px 'Geist Mono', monospace";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(o.label, o.x + o.w / 2, oy + o.h / 2);
+    });
+    if (state === "ready" || state === "paused" || state === "over") {
+      ctx.fillStyle = "rgba(255,255,255,.92)";
+      ctx.font = "500 26px 'Inter Tight', system-ui, sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      var title = state === "ready" ? "Ready to patrol?" : state === "paused" ? "Paused" : "Policy breach";
+      ctx.fillText(title, W / 2, 74);
+      ctx.fillStyle = "rgba(221,214,254,.8)";
+      ctx.font = "400 14px 'Inter Tight', system-ui, sans-serif";
+      var sub = state === "ready" ? "Jump slot, card, chip, dice and SCAM vectors"
+        : state === "paused" ? "Press P, Esc, or Resume"
+        : score + " vectors cleared · Space to restart";
+      ctx.fillText(sub, W / 2, 104);
+    }
+  }
+  function loop(){ step(); draw(); requestAnimationFrame(loop); }
+  startBtn.addEventListener("click", start);
+  pauseBtn.addEventListener("click", togglePause);
+  canvas.addEventListener("pointerdown", function(e){ e.preventDefault(); jump(); });
+  document.addEventListener("keydown", function(e){
+    if (e.code === "Space" || e.code === "ArrowUp") {
+      var tag = (document.activeElement || {}).tagName;
+      if (tag === "BUTTON" || tag === "A") return;
+      e.preventDefault(); jump();
+    }
+    if (e.code === "KeyP" || e.code === "Escape") togglePause();
+  });
+  fit(); updateScore(); draw(); loop();
+})();
+</script>
 </body>
 </html>
